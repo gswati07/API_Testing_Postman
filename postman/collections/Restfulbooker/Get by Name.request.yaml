@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://restful-booker.herokuapp.com/booking?firstname=sally&lastname=brown
+method: GET
+queryParams:
+  firstname: sally
+  lastname: brown
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r\n"
+    language: text/javascript
+order: 4000

@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{base_url}}/users/2"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": 0,\r
+
+    \  \"username\": \"string\",\r
+
+    \  \"email\": \"string\",\r
+
+    \  \"password\": \"string\"\r
+
+    }"
+auth:
+  type: oauth2
+  credentials:
+    addTokenTo: header
+order: 4000

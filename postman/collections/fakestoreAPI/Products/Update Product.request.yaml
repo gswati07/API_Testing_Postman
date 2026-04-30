@@ -1,0 +1,45 @@
+$kind: http-request
+url: "{{base_url}}/products/3"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"id\": 10,\r
+
+    \  \"title\": \"Javascript language\",\r
+
+    \  \"price\": 0.1,\r
+
+    \  \"description\": \"Used for writing scripts\",\r
+
+    \  \"category\": \"programming language\",\r
+
+    \  \"image\": \"http://examplelhgs.com\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: abcdefg1234
+scripts:
+  - type: afterResponse
+    code: "let res = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status is 200\", () => {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response has product id\", () => {\r
+
+      \    pm.expect(res).to.have.property(\"id\");\r
+
+      });\r\n"
+    language: text/javascript
+order: 4000

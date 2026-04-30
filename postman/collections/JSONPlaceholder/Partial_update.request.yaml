@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/posts/1"
+method: PATCH
+body:
+  type: json
+  content: " {\r
+
+    \        \"userId\": 1,\r
+
+    \        \"id\": 1,\r
+
+    \        \"title\": \"excepturi optio reprehenderit\",\r
+
+    \        \"body\": \"quia et suscipit\\nsuscipit recusandae consequuntur expedita et cum\\nreprehenderit molestiae ut ut quas totam\\nnostrum rerum est autem sunt rem eveniet architecto\"\r
+
+    \    }"
+order: 13000

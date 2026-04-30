@@ -1,0 +1,49 @@
+$kind: http-request
+url: "{{base_url}}/carts"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"userId\": 1,\r
+
+    \  \r
+
+    \  \"products\": [\r
+
+    \    {\r
+
+    \      \"productId\": 1,\r
+
+    \      \"quantity\": 2\r
+
+    \    },\r
+
+    \    {\r
+
+    \      \"productId\": 2,\r
+
+    \      \r
+
+    \    }\r
+
+    \  ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: abcdefg1234
+scripts:
+  - type: afterResponse
+    code: "\r
+
+      pm.test(\"Status is 400 Bad request\", () => {\r
+
+      \    pm.response.to.have.status(400);\r
+
+      });\r
+
+      \r\n"
+    language: text/javascript
+order: 3000

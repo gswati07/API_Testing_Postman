@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/photos/3"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \        \"albumId\": 2,\r
+
+    \        \"id\": 1,\r
+
+    \        \"title\": \"user name is empty beatae ad facilis cum similique qui sunt\",\r
+
+    \        \"url\": \"https://via.placeholder.com/600/92c952\",\r
+
+    \        \"thumbnailUrl\": \"https://via.placeholder.com/150/92c952\"\r
+
+    \    }"
+order: 16000

@@ -1,0 +1,8 @@
+$kind: http-request
+name: Get by checkin/out
+url: https://restful-booker.herokuapp.com/booking?checkin=2014-03-13&checkout=2014-05-21
+method: GET
+queryParams:
+  checkin: 2014-03-13
+  checkout: 2014-05-21
+order: 5000

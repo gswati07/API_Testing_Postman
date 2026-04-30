@@ -1,0 +1,61 @@
+$kind: http-request
+url: "{{base_url}}/products"
+method: POST
+body:
+  type: json
+  content: "[{\r
+
+    \  \"id\": 0,\r
+
+    \  \"title\": \"sun the star\",\r
+
+    \  \"price\": 0.1,\r
+
+    \  \"description\": \"sun is most hot star in the planet\",\r
+
+    \  \"category\": \"galaxy\",\r
+
+    \  \"image\": \"http://examplesun.com\"\r
+
+    },\r
+
+    \r
+
+    {\r
+
+    \  \"id\": 2,\r
+
+    \  \"title\": \"moon the star\",\r
+
+    \  \"price\": 0.1,\r
+
+    \  \"description\": \"moon is most hot star in the planet\",\r
+
+    \  \"category\": \"galaxy\",\r
+
+    \  \"image\": \"http://examplesun.com\"\r
+
+    } ]"
+auth:
+  type: bearer
+  credentials:
+    token: abcdefg1234
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Content-Type is present\", function () {\r
+
+      \    pm.response.to.have.header(\"Content-Type\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Product created\", () => {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      \    pm.expect(pm.response.json()).to.have.property(\"id\");\r
+
+      });"
+    language: text/javascript
+order: 1000

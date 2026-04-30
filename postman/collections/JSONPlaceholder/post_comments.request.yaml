@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{base_url}}/posts/2/comments"
+method: GET
+auth:
+  type: apikey
+  credentials:
+    value: free_user_3D2FUCZ0GElCsZSgv36eBhK4k6Z
+    key: x-api-key
+order: 9000

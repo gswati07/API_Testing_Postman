@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base_url}}/albums/3"
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \        \"userId\": 1,\r
+
+    \        \"id\": 1,\r
+
+    \        \"title\": \"monalisa\"\r
+
+    \    }"
+order: 17000

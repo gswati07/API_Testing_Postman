@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{base_url}}/users"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: abcdefg1234
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200 with valid test case\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      //404 bad request \r
+
+      pm.test(\"Status code is 400 with invalid test case\", function () {\r
+
+      \    pm.response.to.have.status(400);\r
+
+      });"
+    language: text/javascript
+order: 1000

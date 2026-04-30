@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{base_url}}/posts/1"
+method: PATCH
+body:
+  type: text
+  content: " {\r
+
+    \        \"userId\": 1,\r
+
+    \        \"id\": 1,\r
+
+    \        \"title\": \"excepturi optio reprehenderit\",\r
+
+    \        \"body\": \"quia et suscipit\\nsuscipit recusandae consequuntur expedita et cum\\nreprehenderit molestiae ut ut quas totam\\nnostrum rerum est autem sunt rem eveniet architecto\"\r
+
+    \    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });"
+    language: text/javascript
+order: 4000

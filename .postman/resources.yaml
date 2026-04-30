@@ -1,0 +1,21 @@
+# Use this workspace to collaborate
+workspace:
+  id: c9445519-8222-49ca-80b3-50e6d467b6f9
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ..\postman\collections\Restfulbooker: 44282204-7a8a19d5-5185-46ab-a351-66527ba0bbe7
+    ..\postman\collections\JSONPlaceholder: 44282204-b5df0cde-bbe2-47b3-88b4-0aecbbd249eb
+    ..\postman\collections\fakestoreAPI: 44282204-d926aef9-384e-4749-bc90-c451f0f7be28
+  environments:
+    ..\postman\environments\JSONPlaceholder_env.environment.yaml: 44282204-35f5ff4f-b935-4ffe-a63b-7b28cf959067
+    ..\postman\environments\fakeStoreAPI.environment.yaml: 44282204-8b2795de-943e-4a12-8151-68967679352b
+    ..\postman\environments\Restfulbooker_Env.environment.yaml: 44282204-97f4c36f-77a1-4070-b426-0d759f6e5b4f
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{base_url}}/carts"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: abcdefg1234
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200 OK\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r\n"
+    language: text/javascript
+order: 1000

@@ -1,0 +1,18 @@
+$kind: http-request
+description: "Generated from cURL: curl -X POST 'https://fakestoreapi.com/auth/login' -H 'Content-Type: application/json' -d '{\"username\": \"john_doe\", \"password\": \"pass123\"}'"
+url: "{{base_url}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"username\": \"mor_2314\",\r
+
+    \  \"password\": \"83r5^_\"\r
+
+    }"
+auth:
+  type: noauth
+order: 5000

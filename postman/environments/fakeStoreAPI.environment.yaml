@@ -1,0 +1,12 @@
+name: fakeStoreAPI
+values:
+  - key: base_url
+    value: ""
+    enabled: true
+  - key: max
+    value: ""
+    enabled: true
+  - key: "min "
+    value: ""
+    enabled: true
+color: 60

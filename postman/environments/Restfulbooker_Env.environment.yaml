@@ -1,0 +1,5 @@
+name: Restfulbooker_Env
+values:
+  - key: base_url
+    value: ''
+color: 240

@@ -1,0 +1,37 @@
+$kind: http-request
+url: "{{base_url}}/carts/2"
+method: DELETE
+body:
+  type: text
+  content: "{\r
+
+    \  \"id\": 0,\r
+
+    \  \"userId\": 0,\r
+
+    \  \"products\": [\r
+
+    \    {\r
+
+    \      \"id\": 0,\r
+
+    \      \"title\": \"string\",\r
+
+    \      \"price\": 0.1,\r
+
+    \      \"description\": \"string\",\r
+
+    \      \"category\": \"string\",\r
+
+    \      \"image\": \"http://example.com\"\r
+
+    \    }\r
+
+    \  ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: abcdefg1234
+order: 7000

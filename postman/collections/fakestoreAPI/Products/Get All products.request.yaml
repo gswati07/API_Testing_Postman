@@ -1,0 +1,82 @@
+$kind: http-request
+url: "{{base_url}}/products"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      let response = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Response is an array\", function () {\r
+
+      \    pm.expect(response).to.be.an('array');\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Product count is correct\", function () {\r
+
+      \    pm.expect(response.length).to.be.above(0);\r
+
+      });\r
+
+      pm.test(\"Product count is 20\", function () {\r
+
+      \    pm.expect(response.length).to.eql(20);\r
+
+      });\r
+
+      pm.test(\"Product count is greater than 0\", function () {\r
+
+      \    pm.expect(response.length).to.be.greaterThan(0);\r
+
+      });\r
+
+      pm.test(\"Each product has required fields\", function () {\r
+
+      \    response.forEach(product => {\r
+
+      \        pm.expect(product).to.have.property(\"id\");\r
+
+      \        pm.expect(product).to.have.property(\"title\");\r
+
+      \        pm.expect(product).to.have.property(\"price\");\r
+
+      \    });\r
+
+      });\r
+
+      \r
+
+      // max and min price of product stored\r
+
+      let res = pm.response.json();\r
+
+      let prices = res.map(p => p.price);\r
+
+      // Find max and min\r
+
+      let maxPrice = Math.max(...prices);\r
+
+      let minPrice = Math.min(...prices);\r
+
+      \r
+
+      // Log (to see in console)\r
+
+      console.log(\"Max Price:\", maxPrice);\r
+
+      console.log(\"Min Price:\", minPrice);"
+    language: text/javascript
+order: 2000

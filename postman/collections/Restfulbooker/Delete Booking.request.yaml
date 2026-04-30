@@ -1,0 +1,14 @@
+$kind: http-request
+url: https://restful-booker.herokuapp.com/booking/1
+method: DELETE
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Cookie: token=0015930954a49e1
+  Authorization: Basic
+auth:
+  type: basic
+  credentials:
+    password: password123
+    username: admin
+order: 11000

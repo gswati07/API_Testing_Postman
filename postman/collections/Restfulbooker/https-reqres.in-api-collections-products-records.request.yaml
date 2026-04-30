@@ -1,0 +1,13 @@
+$kind: http-request
+name: https://reqres.in/api/collections/products/records
+description: "Generated from cURL: curl \"https://reqres.in/api/collections/products/records\" \\\r
+
+  \  -H \"x-api-key: YOUR_API_KEY\" \\\r
+
+  \  -H \"X-Reqres-Env: prod\""
+url: https://reqres.in/api/collections/products/records
+method: GET
+headers:
+  x-api-key: YOUR_API_KEY
+  X-Reqres-Env: prod
+order: 12000

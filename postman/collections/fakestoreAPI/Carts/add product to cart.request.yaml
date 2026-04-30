@@ -1,0 +1,65 @@
+$kind: http-request
+url: "{{base_url}}/carts"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"userId\": 1,\r
+
+    \  \"date\": \"2026-04-30\",\r
+
+    \  \"products\": [\r
+
+    \    {\r
+
+    \      \"productId\": 1,\r
+
+    \      \"quantity\": 2\r
+
+    \    },\r
+
+    \    {\r
+
+    \      \"productId\": 2,\r
+
+    \      \"quantity\": 1\r
+
+    \    }\r
+
+    \  ]\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: abcdefg1234
+scripts:
+  - type: afterResponse
+    code: "let res = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Status is 201\", () => {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Cart created\", () => {\r
+
+      \    pm.expect(res).to.have.property(\"id\");\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Product added to cart\", () => {\r
+
+      \    pm.expect(res.products[0].productId).to.eql(1);\r
+
+      });"
+    language: text/javascript
+order: 2000

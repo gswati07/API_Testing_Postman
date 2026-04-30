@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base_url}}/auth/login"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"username\": \"mor_2314\",\r
+
+    \  \"password\": \"83r5^_\"\r
+
+    }"
+auth:
+  type: noauth
+order: 1000

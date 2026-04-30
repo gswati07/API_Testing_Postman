@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{base_url}}/products/sbc"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 400 Bad Request\", function () {\r
+
+      \    pm.response.to.have.status(400);\r
+
+      });"
+    language: text/javascript
+order: 6000

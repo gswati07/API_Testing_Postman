@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{base_url}}/posts/1"
+method: PUT
+body:
+  type: json
+  content: "{\"userId\": 1,\r
+
+    \        \"id\": 1,\r
+
+    \        \"title\": \"sunt aut\",\r
+
+    \        \"body\": \"quia et suscipit\\nsuscipit recusandae consequuntur expedita et cum\\nreprehenderit molestiae ut ut quas totam\\nnostrum rerum est autem sunt rem eveniet architecto\"\r
+
+    }"
+auth:
+  type: apikey
+  credentials:
+    value: free_user_3D2FUCZ0GElCsZSgv36eBhK4k6Z
+    key: x-api-key
+order: 12000

@@ -1,0 +1,6 @@
+$kind: http-request
+url: https://restful-booker.herokuapp.com/booking/:id
+method: GET
+pathVariables:
+  id: "4318"
+order: 6000
