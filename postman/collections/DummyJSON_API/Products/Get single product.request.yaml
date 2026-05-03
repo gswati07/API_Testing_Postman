@@ -1,0 +1,13 @@
+$kind: http-request
+name: Get single product
+url: "{{base_url}}/products/3"
+method: GET
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status code is 200\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });"
+    language: text/javascript
+order: 1597843196904443

@@ -1,0 +1,8 @@
+$kind: http-request
+name: Get all carts
+url: "{{base_url}}/carts"
+method: GET
+body:
+  type: json
+  content: ""
+order: 1000

@@ -1,0 +1,5 @@
+$kind: http-request
+name: Current_User
+url: https://dummyjson.com/auth/me
+method: GET
+order: 4245379691454793

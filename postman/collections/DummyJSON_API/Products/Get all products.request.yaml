@@ -1,0 +1,5 @@
+$kind: http-request
+name: Get all products
+url: "{{base_url}}/products"
+method: GET
+order: 1777596120786

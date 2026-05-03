@@ -1,0 +1,5 @@
+$kind: http-request
+name: Get products by category
+url: "{{base_url}}/products/category/smartphones"
+method: GET
+order: 4498954848274668

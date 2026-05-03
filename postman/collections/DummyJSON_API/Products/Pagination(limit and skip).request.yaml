@@ -1,0 +1,8 @@
+$kind: http-request
+name: Pagination(limit and skip)
+url: "{{base_url}}/products?limit=10&skip=10"
+method: GET
+queryParams:
+  limit: "10"
+  skip: "10"
+order: 4288101876349510

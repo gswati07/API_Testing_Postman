@@ -1,0 +1,8 @@
+$kind: http-request
+name: Sort products
+url: "{{base_url}}/products?sortBy=title&order=asc"
+method: GET
+queryParams:
+  sortBy: title
+  order: asc
+order: 4419884514866953

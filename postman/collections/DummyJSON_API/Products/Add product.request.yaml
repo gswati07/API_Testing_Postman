@@ -1,0 +1,36 @@
+$kind: http-request
+name: Add product
+url: "{{base_url}}/products/add"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"BMW Pencil and rubber\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "let res = pm.response.json();\r
+
+      \r
+
+      pm.test(\"Response has products\", () => {\r
+
+      \    pm.expect(res.products.length).to.be.greaterThan(0);\r
+
+      });\r
+
+      pm.test(\"Status code is 201\", function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      pm.test(\"Product has title\", () => {\r
+
+      \    pm.expect(res.products[0]).to.have.property(\"title\");\r
+
+      });"
+    language: text/javascript
+order: 4503093712009751
